@@ -1,0 +1,462 @@
+/* ── Design Tokens ─────────────────────────────────── */
+:root {
+    --bg: #0c0e14;
+    --card: rgba(255, 255, 255, 0.04);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-solid: #16181f;
+    --surface: rgba(255, 255, 255, 0.06);
+    --surface-hover: rgba(255, 255, 255, 0.1);
+    --text: #f0f0f5;
+    --text-secondary: #8b8fa3;
+    --text-muted: #5c6072;
+    --accent: #6366f1;
+    --accent-hover: #818cf8;
+    --accent-glow: rgba(99, 102, 241, 0.25);
+    --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.1);
+    --danger-border: rgba(239, 68, 68, 0.2);
+    --warning: #f59e0b;
+    --success: #22c55e;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset ─────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button, input {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+/* ── Background ────────────────────────────────────── */
+.signup-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+}
+
+.bg-orb--1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+    top: -200px;
+    right: -100px;
+    animation: float1 18s ease-in-out infinite;
+}
+
+.bg-orb--2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+    bottom: -150px;
+    left: -100px;
+    animation: float2 22s ease-in-out infinite;
+}
+
+.bg-orb--3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: float3 15s ease-in-out infinite;
+    opacity: 0.2;
+}
+
+@keyframes float1 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-40px, 30px); }
+}
+
+@keyframes float2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -40px); }
+}
+
+@keyframes float3 {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* ── Layout ────────────────────────────────────────── */
+.signup-wrapper {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 32px 20px;
+}
+
+/* ── Card ──────────────────────────────────────────── */
+.signup-card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--card-solid);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 40px 36px;
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+        0 20px 60px -12px rgba(0, 0, 0, 0.5);
+    animation: cardIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+}
+
+/* ── Card Header ───────────────────────────────────── */
+.card-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--surface);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    border: 1px solid var(--card-border);
+}
+
+.card-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.card-header p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* ── Alert ─────────────────────────────────────────── */
+.alert-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 24px;
+    color: #fca5a5;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.alert-error svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--danger);
+}
+
+.alert-error p {
+    margin: 0;
+}
+
+.alert-error p + p {
+    margin-top: 4px;
+}
+
+/* ── Fields ────────────────────────────────────────── */
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+}
+
+.input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: color var(--transition);
+    z-index: 1;
+}
+
+.input-wrap input {
+    width: 100%;
+    height: 48px;
+    background: var(--surface);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 0 48px 0 42px;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.input-wrap input::placeholder {
+    color: var(--text-muted);
+}
+
+.input-wrap input:hover {
+    background: var(--surface-hover);
+}
+
+.input-wrap input:focus {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.input-wrap:focus-within .input-icon {
+    color: var(--accent);
+}
+
+/* ── Password Toggle ──────────────────────────────── */
+.toggle-pw {
+    position: absolute;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color var(--transition), background var(--transition);
+}
+
+.toggle-pw:hover {
+    color: var(--text-secondary);
+    background: var(--surface);
+}
+
+/* ── Strength Section ─────────────────────────────── */
+.strength-section {
+    margin: -8px 0 24px;
+    padding: 0 2px;
+}
+
+.strength-bar-row {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.strength-segment {
+    flex: 1;
+    height: 4px;
+    background: var(--surface);
+    border-radius: 99px;
+    transition: background var(--transition);
+}
+
+.strength-segment.active {
+    background: var(--text-muted);
+}
+
+/* Strength colors */
+.strength-section[data-level="weak"] .strength-segment.active {
+    background: var(--danger);
+}
+
+.strength-section[data-level="medium"] .strength-segment.active {
+    background: var(--warning);
+}
+
+.strength-section[data-level="strong"] .strength-segment.active {
+    background: var(--success);
+}
+
+.strength-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 12px;
+    transition: color var(--transition);
+}
+
+.strength-section[data-level="weak"] .strength-label {
+    color: var(--danger);
+}
+
+.strength-section[data-level="medium"] .strength-label {
+    color: var(--warning);
+}
+
+.strength-section[data-level="strong"] .strength-label {
+    color: var(--success);
+}
+
+/* ── Rules List ────────────────────────────────────── */
+.rules-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+}
+
+.rules-list li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: color var(--transition);
+}
+
+.rule-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    flex-shrink: 0;
+    transition: background var(--transition), box-shadow var(--transition);
+}
+
+.rules-list li.is-valid {
+    color: var(--success);
+}
+
+.rules-list li.is-valid .rule-dot {
+    background: var(--success);
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.4);
+}
+
+.rules-list li.is-invalid {
+    color: var(--text-muted);
+}
+
+/* ── Submit Button ─────────────────────────────────── */
+.btn-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 48px;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-submit:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 8px 24px var(--accent-glow);
+    transform: translateY(-1px);
+}
+
+.btn-submit:active {
+    transform: translateY(0) scale(0.99);
+}
+
+.btn-submit svg {
+    transition: transform var(--transition);
+}
+
+.btn-submit:hover svg {
+    transform: translateX(3px);
+}
+
+/* ── Footer ────────────────────────────────────────── */
+.form-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width: 520px) {
+    .signup-wrapper {
+        padding: 16px 12px;
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+
+    .signup-card {
+        padding: 32px 24px;
+        border-radius: 16px;
+    }
+
+    .card-header h1 {
+        font-size: 22px;
+    }
+
+    .rules-list {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
